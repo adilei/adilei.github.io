@@ -1,0 +1,169 @@
+# The Site Configuration
+
+# Theme
+theme: jekyll-theme-chirpy
+# remote_theme: cotes2020/jekyll-theme-chirpy  # Use this line instead if theme doesn't work
+
+# Site Settings
+lang: en
+timezone: America/Los_Angeles
+
+title: The Custom Engine
+tagline: A Copilot Studio Technical Blog
+description: Technical blog about Microsoft Copilot Studio - tutorials, code examples, and best practices
+url: "https://adilei.github.io"
+baseurl: ""
+
+github:
+  username: adilei
+
+# Author
+author: adilei
+role: Principal Program Manager, Microsoft Copilot Studio CAT
+email: adileibowitz@microsoft.com
+
+social:
+  name: adilei
+  email: adileibowitz@microsoft.com
+  links:
+    - https://github.com/adilei
+    # Add more social links as needed
+
+# Site Verification (optional)
+# google_site_verification: 
+
+# Analytics (optional)
+# google_analytics:
+#   id: 
+
+# Prefer color scheme (options: light, dark)
+theme_mode: # Leave blank to respect user's preference
+
+# The CDN endpoint for images.
+# Notice that once it is assigned, the CDN url
+# will be added to all image (avatar & posts' images) paths starting with '/'
+img_cdn:
+
+# Avatar
+avatar: https://github.com/adilei.png  # Your GitHub profile photo
+
+# Social preview
+twitter:
+  username: # your Twitter username
+  card: summary_large_image
+
+# Build settings
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+# Collections
+collections:
+  tabs:
+    output: true
+    sort_by: order
+  tutorials:
+    output: true
+    permalink: /tutorials/:name
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+  - scope:
+      path: assets/img/favicons
+    values:
+      swcache: true
+  - scope:
+      path: assets/js/dist
+    values:
+      swcache: true
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - tools
+  - README.md
+  - CHANGELOG.md
+  - LICENSE
+  - rollup.config.js
+  - node_modules
+  - package*.json
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
+
+# Pagination
+paginate: 10
+
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-archives
+  - jekyll-redirect-from
+
+# Comments settings
+comments:
+  active: utterances  # The comment provider
+  # The global switch for posts comments, e.g., 'disqus'.  Keep it empty means disable
+  # The active options are as follows:
+  disqus:
+    shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
+  # utterances settings › https://utteranc.es/
+  utterances:
+    repo: adilei/adilei.github.io  # <gh-username>/<repo>
+    issue_term: pathname  # < url | pathname | title | ...>
+    # theme: github-light  # < github-light | github-dark | preferred-color-scheme | github-dark-orange | icy-dark | dark-blue | photon-dark | boxy-light >
+  # Giscus options › https://giscus.app
+  giscus:
+    repo: # <gh-username>/<repo>
+    repo_id:
+    category:
+    category_id:
+    mapping: # optional, default to 'pathname'
+    input_position: # optional, default to 'bottom'
+    lang: # optional, default to the value of `site.lang`
+    reactions_enabled: # optional, default to the value of `1`
